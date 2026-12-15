@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, tagSlug } from '../../lib/posts';
+const posts = await getPosts();
+const counts = new Map<string, number>();
+posts.forEach((p) => p.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+const tags = [...counts].sort((a, b) => a[0].localeCompare(b[0]));
+---
+<Base search={false} title="Topics" description="Browse Riley Bylsma's posts by topic: RileyNet, homelab, BGP, Proxmox, MikroTik, Arista and more.">
+  <div class="wrap article" style="max-width:none">
+    <h1>Topics</h1>
+    <p>{tags.map(([t, n]) => <a class="tag big" href={`/tags/${tagSlug(t)}/`}>{t} <small>{n}</small></a>)}</p>
+  </div>
+</Base>

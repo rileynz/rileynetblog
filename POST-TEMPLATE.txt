@@ -1,0 +1,13 @@
+---
+title: "Your post title"
+description: "One or two sentences (under 200 characters) that Google and AI tools will use as the summary."
+date: 2026-12-15
+tags: ["networking"]
+image: "/images/your-cover.jpg"      # optional, 1200x630 works best
+imageAlt: "Describe the cover image" # optional but good for SEO and accessibility
+draft: false                         # true = saved but not published
+---
+
+Write your post here in Markdown.
+
+![Describe this image](/images/your-photo.jpg)

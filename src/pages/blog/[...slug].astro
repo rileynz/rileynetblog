@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, fmt, readingTime, tagSlug } from '../../lib/posts';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const all = await getPosts();
+const i = all.findIndex((p) => p.id === post.id);
+const newer = all[i - 1], older = all[i + 1];
+const related = all.filter((p) => p.id !== post.id && p.data.tags.some((t) => post.data.tags.includes(t))).slice(0, 3);
+const toc = headings.filter((h) => h.depth <= 3);
+const d = post.data;
+const url = `${SITE.url}/blog/${post.id}/`;
+const image = d.image ? new URL(d.image, SITE.url).href : `${SITE.url}/og-default.png`;
+const words = (post.body ?? '').split(/\s+/).length;
+const ld = [
+  {
+    '@type': 'BlogPosting', '@id': `${url}#post`, mainEntityOfPage: url, url,
+    headline: d.title, description: d.description, image: [image],
+    datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(),
+    inLanguage: 'en-NZ', keywords: d.tags.join(', '), wordCount: words,
+    author: { '@id': `${SITE.url}/#riley-bylsma` }, publisher: { '@id': `${SITE.url}/#riley-bylsma` },
+    isPartOf: { '@id': `${SITE.url}/blog/#blog` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE.url + '/blog/' },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base title={d.title} description={d.description} type="article" image={d.image} imageAlt={d.imageAlt}
+  published={d.date} modified={d.updated ?? d.date} tags={d.tags} jsonLd={ld}>
+  <div id="progress" aria-hidden="true"></div>
+  <article class="wrap article">
+    <header>
+      <p class="meta"><a href="/blog/">Blog</a></p>
+      <h1>{d.title}</h1>
+      <p class="meta">By <a href="/about/" rel="author">Riley Bylsma</a> · <time datetime={d.date.toISOString()}>{fmt(d.date)}</time>
+        {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{fmt(d.updated)}</time></>} · {readingTime(post.body ?? '')} min read</p>
+      <p>{d.tags.map((t) => <a class="tag" href={`/tags/${tagSlug(t)}/`}>{t}</a>)}</p>
+    </header>
+    {d.image && <img class="cover" src={d.image} alt={d.imageAlt ?? d.title} width="1200" height="630" fetchpriority="high" />}
+    {toc.length >= 3 && <details class="toc" open><summary>On this page</summary><ul>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>}
+    <div class="prose"><Content /></div>
+    <footer class="meta" style="margin-top:3rem">
+      <p>Written by <a href="/about/" rel="author">Riley Bylsma</a>, who runs <a href={SITE.mainUrl}>RileyNet</a> ({SITE.asn}), a small, family-run networking project. <a href={`/blog/${post.id}.md`}>Plain Markdown version</a>.</p>
+    </footer>
+    <nav class="pn" aria-label="More posts">
+      {older && <a href={`/blog/${older.id}/`}><small>Older</small>{older.data.title}</a>}
+      {newer && <a class="r" href={`/blog/${newer.id}/`}><small>Newer</small>{newer.data.title}</a>}
+    </nav>
+    {related.length > 0 && <section><h2 style="font-size:1.2rem">Related posts</h2><ul class="post-list">{related.map((p) => <li><h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3><p class="meta">{p.data.description}</p></li>)}</ul></section>}
+  </article>
+</Base>

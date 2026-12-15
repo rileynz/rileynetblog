@@ -1,0 +1,18 @@
+---
+import { rackAlt, rackPins } from '../data/rack';
+interface Props { pins?: boolean; eager?: boolean; class?: string }
+const { pins = false, eager = false, class: cls = '' } = Astro.props;
+---
+<figure class={`rack ${cls}`}>
+  <div class="rack-frame">
+    <picture>
+      <source type="image/webp" srcset="/images/rack-640.webp 640w, /images/rack-1100.webp 1100w" sizes="(min-width: 800px) 440px, 90vw" />
+      <img src="/images/rack-1100.jpg" srcset="/images/rack-640.jpg 640w, /images/rack-1100.jpg 1100w" sizes="(min-width: 800px) 440px, 90vw"
+        width="1100" height="1980" alt={rackAlt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+    </picture>
+    {pins && rackPins.map((p) => (
+      <a class="pin" href={p.href} style={`left:${p.x}%;top:${p.y}%`} aria-label={p.label}><span class="tip">{p.label}</span></a>
+    ))}
+  </div>
+  {pins && <figcaption>The primary rack. Select a pin to see the hardware.</figcaption>}
+</figure>

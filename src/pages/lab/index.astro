@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lab, categories, statusLabel, software } from '../../data/lab';
+import { SITE } from '../../data/site';
+import RackPhoto from '../../components/RackPhoto.astro';
+const ld = [{
+  '@type': 'CollectionPage', '@id': `${SITE.url}/lab/#page`, url: `${SITE.url}/lab/`, name: 'Inside My Homelab: RileyNet Infrastructure',
+  author: { '@id': `${SITE.url}/#riley-bylsma` },
+  mainEntity: { '@type': 'ItemList', itemListElement: lab.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: `${i.maker} ${i.model}`, url: i.detail ? `${SITE.url}/lab/${i.id}/` : `${SITE.url}/lab/#${i.id}` })) },
+}];
+---
+<Base title="Inside My Homelab: RileyNet Infrastructure" description="A searchable inventory of Riley Bylsma's enterprise-style homelab: Dell and HPE servers, Arista 10/40GbE switching, MikroTik routers, a Palo Alto firewall, fibre optics and storage." jsonLd={ld}>
+  <div class="wrap article" style="max-width:none">
+    <div class="lab-top"><div><h1>Inside My Homelab</h1>
+    <p class="lead" style="font-size:1.15rem;color:var(--muted);max-width:44rem">The RileyNet lab is an enterprise-style homelab in Waikato, New Zealand, used to learn how real networks, internet providers and data centres work. It supports work on BGP, IPv4 and IPv6, 10GbE and 40GbE switching, fibre optics, virtualisation, storage networking, network security, monitoring and local AI.</p>
+    <p class="note">This is a working inventory, not a verified rack-by-rack audit. Not everything is powered on at the same time, and some items are planned or incoming.</p></div>
+      <RackPhoto pins eager class="lab-photo" /></div>
+    <input id="q" class="search" type="search" placeholder="Search by maker, model, spec or purpose…" aria-label="Search hardware" />
+    <div class="filters">
+      <select id="cat" aria-label="Category"><option value="">All categories</option>{categories.map((c) => <option>{c}</option>)}</select>
+      <select id="st" aria-label="Status"><option value="">All statuses</option>{Object.entries(statusLabel).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+    </div>
+    <div class="lab-grid" id="grid">
+      {lab.map((i) => (
+        <article class="item" id={i.id} data-cat={i.category} data-st={i.status} data-text={`${i.maker} ${i.model} ${i.category} ${i.specs.join(' ')} ${i.purpose} ${i.software ?? ''}`.toLowerCase()}>
+          <span class={`status ${i.status}`}>{statusLabel[i.status]}</span>
+          <h3>{i.detail ? <a href={`/lab/${i.id}/`}>{`${i.maker} ${i.model}`}</a> : `${i.maker} ${i.model}`}{i.qty && i.qty > 1 ? ` × ${i.qty}` : ''}</h3>
+          <p class="maker">{i.category}</p>
+          <ul>{i.specs.map((s) => <li>{s}</li>)}</ul>
+          <p>{i.purpose}</p>
+          {i.note && <p class="note">{i.note}</p>}
+        </article>
+      ))}
+    </div>
+    <p id="none" hidden>Nothing matches. Try a different search.</p>
+    <h2>Software and platforms</h2>
+    <dl class="spec">{software.map(([n, p]) => <><dt>{n}</dt><dd>{p}</dd></>)}</dl>
+  </div>
+  <script is:inline>
+    const q = document.getElementById('q'), cat = document.getElementById('cat'), st = document.getElementById('st');
+    const items = [...document.querySelectorAll('#grid .item')], none = document.getElementById('none');
+    function run() {
+      const v = q.value.trim().toLowerCase(); let n = 0;
+      items.forEach((el) => {
+        const ok = (!v || el.dataset.text.includes(v)) && (!cat.value || el.dataset.cat === cat.value) && (!st.value || el.dataset.st === st.value);
+        el.hidden = !ok; if (ok) n++;
+      });
+      none.hidden = n > 0;
+    }
+    [q, cat, st].forEach((e) => e.addEventListener('input', run));
+  </script>
+</Base>

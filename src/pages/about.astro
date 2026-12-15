@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, personLd } from '../data/site';
+const profile = {
+  '@type': 'ProfilePage', '@id': `${SITE.url}/about/#profile`, url: `${SITE.url}/about/`,
+  name: 'About Riley Bylsma', inLanguage: 'en-NZ', mainEntity: { '@id': personLd['@id'] },
+};
+---
+<Base title="About Riley Bylsma" description="Riley Bylsma is a New Zealand-based networking enthusiast who runs RileyNet (AS136137), a small, family-run networking project, and an enterprise-style homelab." jsonLd={[profile]}>
+  <div class="wrap article">
+    <header><h1>About Riley Bylsma</h1></header>
+    <div class="prose">
+      <p>I'm Riley Bylsma, a New Zealand-based technology enthusiast with a particular interest in enterprise networking, telecommunications and internet infrastructure.</p>
+      <p>I run <a href={SITE.mainUrl} rel="me">RileyNet</a> ({SITE.asn}), a small, family-run networking project. It has its own autonomous system number, which lets me practise BGP, IP addressing and routing the way they work on the real internet. It's small in scale, and I use it to learn how a real network is built and run.</p>
+      <p>My interest goes beyond configuring routers and switches. I want to understand how the internet actually works: how networks connect to each other, how providers operate and how the infrastructure behind modern connectivity is designed and maintained.</p>
+      <p>Alongside RileyNet, I maintain an enterprise-style homelab with rack servers, high-density switches, routers, firewalls and storage. The equipment comes from Arista, Dell, HPE, IBM, Juniper, Cisco, MikroTik and Palo Alto Networks. You can see it all on the <a href="/lab/">homelab page</a>.</p>
+      <p>I use the lab to experiment with BGP, IPv4 and IPv6 routing, Proxmox, VyOS, MikroTik RouterOS, VLANs, 10GbE networking and server virtualisation.</p>
+      <p>I'm also working towards understanding the wider telecommunications industry, talking with people who work in networking and learning how fibre networks, data centres and internet providers operate. I'm developing my skills through Cisco Networking Academy courses (including the Networking Technician Career Path), practical projects and independent learning.</p>
+      <p>I'm still early in my journey, but I like building real things and understanding how infrastructure works. This site is where I document my projects, equipment, experiments and progress.</p>
+      <h2>Quick facts</h2>
+      <dl class="spec">
+        <dt>Name</dt><dd>Riley Bylsma</dd>
+        <dt>Role</dt><dd>Networking enthusiast and homelab builder</dd>
+        <dt>Project</dt><dd>RileyNet ({SITE.asn}), a small, family-run networking project.</dd>
+        <dt>Location</dt><dd>Waikato, New Zealand</dd>
+        <dt>Interests</dt><dd>Enterprise networking, internet routing, BGP, fibre, data-centre networking</dd>
+        <dt>Elsewhere</dt><dd><a href={SITE.mainUrl} rel="me">rileynet.stream</a>, <a href={SITE.linkedin} rel="me noopener">LinkedIn</a></dd>
+      </dl>
+    </div>
+  </div>
+</Base>

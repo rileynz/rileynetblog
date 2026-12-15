@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search every post, hardware entry and page on Riley Bylsma's site." noindex search={false}>
+  <div class="wrap article" style="max-width:48rem">
+    <h1>Search</h1>
+    <p class="meta">Searches all posts, the homelab inventory and pages. Tip: press <kbd>/</kbd> on any page to jump here.</p>
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+    <div id="search"><noscript>Search needs JavaScript. You can still browse the <a href="/blog/">blog</a> and the <a href="/lab/">lab</a>.</noscript></div>
+    <p id="dev-note" class="note" hidden>Search is built when you run <code>npm run build</code>. It will work on the live site.</p>
+  </div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    addEventListener('DOMContentLoaded', () => {
+      if (!window.PagefindUI) { document.getElementById('dev-note').hidden = false; return; }
+      new PagefindUI({ element: '#search', showImages: false, resetStyles: false, autofocus: true, showSubResults: true,
+        translations: { placeholder: 'Search posts, hardware and pages', zero_results: 'Nothing found for [SEARCH_TERM]. Try a model name like "Arista" or a topic like "BGP".' } });
+      const q = new URLSearchParams(location.search).get('q'), i = document.querySelector('.pagefind-ui__search-input');
+      if (q && i) { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); }
+    });
+  </script>
+</Base>

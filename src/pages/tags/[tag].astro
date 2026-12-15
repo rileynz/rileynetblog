@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, tagSlug, fmt } from '../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const names = new Map<string, string>();
+  posts.forEach((p) => p.data.tags.forEach((t) => names.set(tagSlug(t), t)));
+  return [...names].map(([slug, name]) => ({ params: { tag: slug }, props: { name, posts: posts.filter((p) => p.data.tags.some((t) => tagSlug(t) === slug)) } }));
+}
+const { name, posts } = Astro.props;
+---
+<Base search={false} title={`${name} posts`} description={`Posts by Riley Bylsma about ${name}.`}>
+  <div class="wrap article" style="max-width:none">
+    <p class="meta"><a href="/tags/">Topics</a></p>
+    <h1>{name}</h1>
+    <ul class="post-list">
+      {posts.map((p) => <li><h2 class="pt"><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2><p class="meta"><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></p><p>{p.data.description}</p></li>)}
+    </ul>
+  </div>
+</Base>

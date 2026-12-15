@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, fmt, readingTime, tagSlug } from '../../lib/posts';
+import { SITE } from '../../data/site';
+const posts = await getPosts();
+const collection = {
+  '@type': 'Blog', '@id': `${SITE.url}/blog/#blog`, url: `${SITE.url}/blog/`, name: SITE.blogName, inLanguage: 'en-NZ',
+  author: { '@id': `${SITE.url}/#riley-bylsma` },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/blog/${p.id}/`, datePublished: p.data.date.toISOString() })),
+};
+---
+<Base title="Blog" description="Posts by Riley Bylsma on RileyNet, BGP, VyOS, MikroTik, Arista, Proxmox, fibre and running a homelab in New Zealand." jsonLd={[collection]}>
+  <div class="wrap article" style="max-width:none">
+    <h1>Blog</h1>
+    <label for="q" class="meta">Search posts</label>
+    <input id="q" class="search" type="search" placeholder="Try BGP, Proxmox, MikroTik…" autocomplete="off" />
+    <ul class="post-list" id="posts">
+      {posts.map((p) => (
+        <li data-text={`${p.data.title} ${p.data.description} ${p.data.tags.join(' ')}`.toLowerCase()}>
+          <h2 style="font-size:1.4rem;margin:0 0 .25rem"><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+          <p class="meta"><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time> · {readingTime(p.body ?? '')} min read</p>
+          <p>{p.data.description}</p>
+          <p>{p.data.tags.map((t) => <a class="tag" href={`/tags/${tagSlug(t)}/`}>{t}</a>)}</p>
+        </li>
+      ))}
+    </ul>
+    <p id="none" hidden>No posts match that search.</p>
+  </div>
+  <script is:inline>
+    const q = document.getElementById('q'), items = [...document.querySelectorAll('#posts li')], none = document.getElementById('none');
+    q.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase(); let n = 0;
+      items.forEach((li) => { const show = !v || li.dataset.text.includes(v); li.hidden = !show; if (show) n++; });
+      none.hidden = n > 0;
+    });
+  </script>
+</Base>

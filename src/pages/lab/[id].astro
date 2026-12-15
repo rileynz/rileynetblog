@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lab, statusLabel } from '../../data/lab';
+import { SITE } from '../../data/site';
+export function getStaticPaths() {
+  return lab.filter((i) => i.detail).map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const name = `${item.maker} ${item.model}`;
+const ld = [{
+  '@type': 'Product', name, brand: { '@type': 'Brand', name: item.maker }, category: item.category,
+  description: `${name}: ${item.purpose}`, url: `${SITE.url}/lab/${item.id}/`,
+}];
+---
+<Base title={`${name} in the RileyNet homelab`} description={`${name}: ${item.specs.slice(0, 3).join(', ')}. ${item.purpose}`} jsonLd={ld}>
+  <div class="wrap article">
+    <p class="meta"><a href="/lab/">Inside My Homelab</a></p>
+    <h1>{name}</h1>
+    <p><span class={`status ${item.status}`}>{statusLabel[item.status]}</span></p>
+    <dl class="spec">
+      <dt>Manufacturer</dt><dd>{item.maker}</dd>
+      <dt>Model</dt><dd>{item.model}</dd>
+      <dt>Category</dt><dd>{item.category}</dd>
+      <dt>Specifications</dt><dd>{item.specs.join('; ')}</dd>
+      <dt>Purpose</dt><dd>{item.purpose}</dd>
+      {item.software && <><dt>Software</dt><dd>{item.software}</dd></>}
+      {item.qty && <><dt>Quantity</dt><dd>{item.qty}</dd></>}
+    </dl>
+    {item.note && <p class="note">{item.note}</p>}
+    <p>This is part of <a href="/lab/">Riley Bylsma's RileyNet homelab</a>. Specifications are filled in as they are verified.</p>
+  </div>
+</Base>

@@ -57,7 +57,7 @@
     "slopless": "0.2.42",
     "stylelint": "17.16.0",
     "textlint": "16.1.4",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "write-good": "1.0.8"
   }
 }

@@ -22,7 +22,7 @@ jobs:
           echo "53600506b399bb5ffe1e4c8dec794fd378212f14aaf38ccef9b6f89314d11631  lt.zip" | sha256sum --check
           unzip -q lt.zip
           LT_JAR="$PWD/LanguageTool-6.6/languagetool-commandline.jar" node scripts/grammar.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: prose-review

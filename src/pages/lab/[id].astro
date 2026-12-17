@@ -27,6 +27,9 @@ const ld = [{
       {item.qty && <><dt>Quantity</dt><dd>{item.qty}</dd></>}
     </dl>
     {item.note && <p class="note">{item.note}</p>}
+    {item.id === 'arista-dcs-7050tx-72q-r' && <p><a href="/blog/arista-port-count/">How I counted the ports</a></p>}
+    {item.id === 'dell-poweredge-r730' && <p><a href="/projects/#gpu">GPU passthrough on the R730</a></p>}
+    {item.id === 'hpe-3par' && <p><a href="/projects/#storage">My shared storage plans</a></p>}
     <p>This is part of <a href="/lab/">Riley Bylsma's RileyNet homelab</a>. Specifications are filled in as they are verified.</p>
   </div>
 </Base>

@@ -7,6 +7,6 @@ export async function GET() {
   return rss({
     title: SITE.blogName, description: SITE.description, site: SITE.url,
     customData: '<language>en-nz</language>',
-    items: posts.map((p) => ({ title: p.data.title, description: p.data.description, pubDate: p.data.date, link: `/blog/${p.id}/`, categories: p.data.tags, author: 'Riley Bylsma' })),
+    items: posts.map((p) => ({ title: p.data.title, description: p.data.description, pubDate: p.data.date, link: `/blog/${p.id}/`, categories: p.data.tags })),
   });
 }

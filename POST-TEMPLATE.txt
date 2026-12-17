@@ -1,13 +1,21 @@
 ---
-title: "Your post title"
-description: "One or two sentences (under 200 characters) that Google and AI tools will use as the summary."
-date: 2026-12-15
+title: "What I tried"
+description: "One or two sentences about the question and what you found, up to 200 characters."
+date: 2026-12-17
 tags: ["networking"]
-image: "/images/your-cover.jpg"      # optional, 1200x630 works best
-imageAlt: "Describe the cover image" # optional but good for SEO and accessibility
-draft: false                         # true = saved but not published
+draft: true
 ---
 
-Write your post here in Markdown.
+Start with a question or something you noticed. Change the date above.
 
-![Describe this image](/images/your-photo.jpg)
+## Setup
+
+Which device or software mattered? Link to its lab page.
+
+## Test
+
+Explain what you expected, what you changed and what you saw. Leave out private details.
+
+## What I’d try next
+
+Name one remaining question. Remove the prompts and set draft to false when ready.

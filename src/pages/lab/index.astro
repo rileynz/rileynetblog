@@ -12,19 +12,21 @@ const ld = [{
 <Base title="Inside My Homelab: RileyNet Infrastructure" description="A searchable inventory of Riley Bylsma's enterprise-style homelab: Dell and HPE servers, Arista 10/40GbE switching, MikroTik routers, a Palo Alto firewall, fibre optics and storage." jsonLd={ld}>
   <div class="wrap article" style="max-width:none">
     <div class="lab-top"><div><h1>Inside My Homelab</h1>
-    <p class="lead" style="font-size:1.15rem;color:var(--muted);max-width:44rem">The RileyNet lab is an enterprise-style homelab in Waikato, New Zealand, used to learn how real networks, internet providers and data centres work. It supports work on BGP, IPv4 and IPv6, 10GbE and 40GbE switching, fibre optics, virtualisation, storage networking, network security, monitoring and local AI.</p>
-    <p class="note">This is a working inventory, not a verified rack-by-rack audit. Not everything is powered on at the same time, and some items are planned or incoming.</p></div>
-      <RackPhoto pins eager class="lab-photo" /></div>
+    <p class="lead" style="font-size:1.15rem;color:var(--muted);max-width:44rem">I use the two RB5009s to practise router failover and the Dell R730 to run virtual machines. Pick a blue dot on the photo to find that piece of equipment, or filter the list below.</p>
+    <p class="note">I don't power everything up at once. The status filter separates equipment I have from gear I'm still waiting for.</p>
     <input id="q" class="search" type="search" placeholder="Search by maker, model, spec or purpose…" aria-label="Search hardware" />
     <div class="filters">
       <select id="cat" aria-label="Category"><option value="">All categories</option>{categories.map((c) => <option>{c}</option>)}</select>
       <select id="st" aria-label="Status"><option value="">All statuses</option>{Object.entries(statusLabel).map(([k, v]) => <option value={k}>{v}</option>)}</select>
     </div>
+    <p><a href="https://rileynet.stream/infrastructure/">Compare hardware and view the rack guide</a></p>
+</div>
+      <RackPhoto pins eager class="lab-photo" /></div>
     <div class="lab-grid" id="grid">
       {lab.map((i) => (
         <article class="item" id={i.id} data-cat={i.category} data-st={i.status} data-text={`${i.maker} ${i.model} ${i.category} ${i.specs.join(' ')} ${i.purpose} ${i.software ?? ''}`.toLowerCase()}>
           <span class={`status ${i.status}`}>{statusLabel[i.status]}</span>
-          <h3>{i.detail ? <a href={`/lab/${i.id}/`}>{`${i.maker} ${i.model}`}</a> : `${i.maker} ${i.model}`}{i.qty && i.qty > 1 ? ` × ${i.qty}` : ''}</h3>
+          <h2>{i.detail ? <a href={`/lab/${i.id}/`}>{`${i.maker} ${i.model}`}</a> : `${i.maker} ${i.model}`}{i.qty && i.qty > 1 ? ` × ${i.qty}` : ''}</h2>
           <p class="maker">{i.category}</p>
           <ul>{i.specs.map((s) => <li>{s}</li>)}</ul>
           <p>{i.purpose}</p>

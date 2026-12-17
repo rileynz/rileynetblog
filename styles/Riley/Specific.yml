@@ -1,0 +1,27 @@
+extends: existence
+message: "Replace '%s' with a device, observed result or specific question."
+ignorecase: true
+level: error
+tokens:
+  - world.class
+  - game.chang(ing|er)
+  - digital landscape
+  - explore the world of
+  - unlock the (power|potential)
+  - deep dive
+  - incredible journey
+  - revolutioni[sz]e
+  - take .* to the next level
+  - seamless experience
+  - robust solution
+  - at the heart of
+  - cutting.edge
+  - rapidly evolving
+  - stands as a testament
+  - embark on
+  - unparalleled
+  - pushing the boundaries
+  - mission.critical
+  - let.s dive in
+  - elevate your
+  - exciting times ahead

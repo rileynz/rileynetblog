@@ -6,26 +6,21 @@ const profile = {
   name: 'About Riley Bylsma', inLanguage: 'en-NZ', mainEntity: { '@id': personLd['@id'] },
 };
 ---
-<Base title="About Riley Bylsma" description="Riley Bylsma is a New Zealand-based networking enthusiast who runs RileyNet (AS136137), a small, family-run networking project, and an enterprise-style homelab." jsonLd={[profile]}>
+<Base title="About Riley Bylsma" description="I'm Riley Bylsma, a student in rural Waikato, New Zealand. I started RileyNet (AS136137) to learn about routing and how internet providers work." jsonLd={[profile]}>
   <div class="wrap article">
-    <header><h1>About Riley Bylsma</h1></header>
+    <h1>About Riley Bylsma</h1>
     <div class="prose">
-      <p>I'm Riley Bylsma, a New Zealand-based technology enthusiast with a particular interest in enterprise networking, telecommunications and internet infrastructure.</p>
-      <p>I run <a href={SITE.mainUrl} rel="me">RileyNet</a> ({SITE.asn}), a small, family-run networking project. It has its own autonomous system number, which lets me practise BGP, IP addressing and routing the way they work on the real internet. It's small in scale, and I use it to learn how a real network is built and run.</p>
-      <p>My interest goes beyond configuring routers and switches. I want to understand how the internet actually works: how networks connect to each other, how providers operate and how the infrastructure behind modern connectivity is designed and maintained.</p>
-      <p>Alongside RileyNet, I maintain an enterprise-style homelab with rack servers, high-density switches, routers, firewalls and storage. The equipment comes from Arista, Dell, HPE, IBM, Juniper, Cisco, MikroTik and Palo Alto Networks. You can see it all on the <a href="/lab/">homelab page</a>.</p>
-      <p>I use the lab to experiment with BGP, IPv4 and IPv6 routing, Proxmox, VyOS, MikroTik RouterOS, VLANs, 10GbE networking and server virtualisation.</p>
-      <p>I'm also working towards understanding the wider telecommunications industry, talking with people who work in networking and learning how fibre networks, data centres and internet providers operate. I'm developing my skills through Cisco Networking Academy courses (including the Networking Technician Career Path), practical projects and independent learning.</p>
-      <p>I'm still early in my journey, but I like building real things and understanding how infrastructure works. This site is where I document my projects, equipment, experiments and progress.</p>
-      <h2>Quick facts</h2>
-      <dl class="spec">
-        <dt>Name</dt><dd>Riley Bylsma</dd>
-        <dt>Role</dt><dd>Networking enthusiast and homelab builder</dd>
-        <dt>Project</dt><dd>RileyNet ({SITE.asn}), a small, family-run networking project.</dd>
-        <dt>Location</dt><dd>Waikato, New Zealand</dd>
-        <dt>Interests</dt><dd>Enterprise networking, internet routing, BGP, fibre, data-centre networking</dd>
-        <dt>Elsewhere</dt><dd><a href={SITE.mainUrl} rel="me">rileynet.stream</a>, <a href={SITE.linkedin} rel="me noopener">LinkedIn</a></dd>
-      </dl>
+      <p>I'm Riley. I'm at secondary school in rural Waikato, New Zealand. Outside school, I spend a fair bit of time with the gear in <a href="/lab/">my 42U rack</a>.</p>
+      <h2>How RileyNet started</h2>
+      <p>My original idea was to set up a small internet provider. Working out how to connect to another network was the part I enjoyed. Then I started looking at what happens when someone actually buys a connection. Who answers the phone when it stops working? How do you cover the costs?</p>
+      <p>I've put the provider idea on hold. <a href={SITE.mainUrl}>RileyNet</a> is my personal networking project. I'm keeping the lab and writing up the experiments. I'm not taking broadband orders or connection enquiries.</p>
+      <p>APNIC assigned RileyNet the autonomous system number <strong>AS136137</strong> (RILEYNET-AS-AP). I've experimented with BGP on MikroTik RouterOS and VyOS. Here's <a href="/blog/reading-an-as-path/">how I read an AS path</a>.</p>
+      <h2>What I've been learning</h2>
+      <p>I've completed Networking Basics, Networking Devices and Initial Configuration, and the Networking Technician Career Path through Cisco Networking Academy. My <a href="/projects/">projects</a> are where I try things out on my own equipment.</p>
+      <p>I also volunteer on the sound desk and livestream at Pukekohe Reformed Church. Longer term I'd like to work in network engineering or telecommunications.</p>
+      <p><a href="https://rileynet.stream/experience/">Experience and printable CV</a></p>
+      <h2>Get in touch</h2>
+      <p>If you work with fibre or routing in New Zealand, I'd love to hear what you do. You can find me on <a href={SITE.linkedin} rel="me">LinkedIn</a> and <a href={SITE.github} rel="me">GitHub</a>.</p>
     </div>
   </div>
 </Base>

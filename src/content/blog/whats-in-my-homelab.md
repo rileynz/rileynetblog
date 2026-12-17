@@ -2,10 +2,11 @@
 title: "What's in my homelab (December 2026)"
 description: "A tour of the RileyNet homelab: servers, switching, routing, a firewall, wireless links and storage, and what each piece is for."
 date: 2026-12-16
+updated: 2026-12-17
 tags: ["homelab", "hardware", "Proxmox", "MikroTik", "Arista"]
 ---
 
-My lab is built around a Dynamix 42U open-frame rack. It's a working inventory rather than a perfect audit, and not everything is switched on at once.
+I keep most of my gear in a Dynamix 42U open-frame rack. I don't run it all at once.
 
 ## Compute
 
@@ -13,7 +14,9 @@ The main server is a Dell PowerEdge R730 with two Xeon E5-2640 v3 CPUs, 96 GB of
 
 ## Switching and routing
 
-The core is an Arista DCS-7050TX-72Q-R with 72 × 10GbE RJ45 ports and 6 × 40GbE QSFP+ ports. Routing is mostly MikroTik: two RB5009s named RileyNet-RTR-1 and RileyNet-RTR-2 that I use for redundancy and VRRP experiments. There's also a Palo Alto PA-440 firewall for learning security policy and segmentation.
+The core is an Arista DCS-7050TX-72Q-R with 48 × 10GbE RJ45 ports and 6 × 40GbE QSFP+ ports. I use two MikroTik RB5009s for redundancy and VRRP experiments. There's also a Palo Alto PA-440 firewall for learning security policy and segmentation.
+
+Correction, 17 December. I originally counted 72 RJ45 ports. [Here's how the breakout count works](/blog/arista-port-count/).
 
 ## What's next
 

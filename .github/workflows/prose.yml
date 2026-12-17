@@ -1,0 +1,30 @@
+name: Extended editorial review
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  prose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build && npm run audit:pages
+      - run: |
+          pipx install vale==3.31.0.0
+          vale reports/copy | tee reports/vale.txt
+          curl -fsSL https://languagetool.org/download/LanguageTool-6.6.zip -o lt.zip
+          echo "53600506b399bb5ffe1e4c8dec794fd378212f14aaf38ccef9b6f89314d11631  lt.zip" | sha256sum --check
+          unzip -q lt.zip
+          LT_JAR="$PWD/LanguageTool-6.6/languagetool-commandline.jar" node scripts/grammar.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prose-review
+          path: reports/
+          retention-days: 7

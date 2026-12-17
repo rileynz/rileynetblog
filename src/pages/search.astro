@@ -16,6 +16,7 @@ import Base from '../layouts/Base.astro';
       new PagefindUI({ element: '#search', showImages: false, resetStyles: false, autofocus: true, showSubResults: true,
         translations: { placeholder: 'Search posts, hardware and pages', zero_results: 'Nothing found for [SEARCH_TERM]. Try a model name like "Arista" or a topic like "BGP".' } });
       const q = new URLSearchParams(location.search).get('q'), i = document.querySelector('.pagefind-ui__search-input');
+      if (i) i.setAttribute("aria-label", "Search posts, hardware and pages");
       if (q && i) { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); }
     });
   </script>

@@ -17,7 +17,8 @@ const related = all.filter((p) => p.id !== post.id && p.data.tags.some((t) => po
 const toc = headings.filter((h) => h.depth <= 3);
 const d = post.data;
 const url = `${SITE.url}/blog/${post.id}/`;
-const image = d.image ? new URL(d.image, SITE.url).href : `${SITE.url}/og-default.png`;
+const coverURL = d.image ?? '/social/' + post.id + '.png';
+const image = new URL(coverURL, SITE.url).href;
 const words = (post.body ?? '').split(/\s+/).length;
 const ld = [
   {
@@ -38,7 +39,7 @@ const ld = [
   },
 ];
 ---
-<Base title={d.title} description={d.description} type="article" image={d.image} imageAlt={d.imageAlt}
+<Base title={d.title} description={d.description} type="article" image={coverURL} imageAlt={d.imageAlt}
   published={d.date} modified={d.updated ?? d.date} tags={d.tags} jsonLd={ld}>
   <div id="progress" aria-hidden="true"></div>
   <article class="wrap article">
@@ -53,8 +54,9 @@ const ld = [
     {toc.length >= 3 && <details class="toc" open><summary>On this page</summary><ul>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>}
     <div class="prose"><Content /></div>
     <footer class="meta" style="margin-top:3rem">
-      <p>Written by <a href="/about/" rel="author">Riley Bylsma</a>, who runs <a href={SITE.mainUrl}>RileyNet</a> ({SITE.asn}), a small, family-run networking project. <a href={`/blog/${post.id}.md`}>Plain Markdown version</a>.</p>
+      <p>Written by <a href="/about/" rel="author">Riley Bylsma</a>, who runs <a href={SITE.mainUrl}>RileyNet</a> ({SITE.asn}), a personal networking project. <a href={`/blog/${post.id}.md`}>Plain Markdown version</a>.</p>
     </footer>
+    <p><a href="/projects/">Explore the lab projects</a></p>
     <nav class="pn" aria-label="More posts">
       {older && <a href={`/blog/${older.id}/`}><small>Older</small>{older.data.title}</a>}
       {newer && <a class="r" href={`/blog/${newer.id}/`}><small>Newer</small>{newer.data.title}</a>}

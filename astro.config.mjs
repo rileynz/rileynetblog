@@ -5,5 +5,5 @@ export default defineConfig({
   site: 'https://blog.rileynet.stream',
   integrations: [sitemap({ filter: (page) => !page.includes('/search/') })],
   build: { format: 'directory' },
-  markdown: { shikiConfig: { theme: 'github-light' } },
+  markdown: { smartypants: false, shikiConfig: { theme: 'github-light' } },
 });

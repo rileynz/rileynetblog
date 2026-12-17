@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="RileyNet projects" description="Compare two example BGP routes, follow a GPU from a Dell R730 into a virtual machine and see what I'm planning for shared storage.">
+ <article class="wrap article prose">
+  <h1>Lab projects</h1>
+  <p>My notes on routing, the server in the rack and the next piece of kit I want to connect.</p>
+  <h2 id="routes">Which BGP route wins?</h2>
+  <p>I've tried BGP on RouterOS and VyOS. Here's a simplified version of the decision for one prefix. Both routes are usable. Higher local preference wins, then the shorter AS path. These numbers are examples.</p>
+  <p>The <a href="https://docs.rileynet.stream/bgp/">BGP reference</a> explains how I separate a route's origin from its next hop.</p>
+  <p><a href="/blog/reading-an-as-path/">How to read the two paths</a></p>
+  <h2 id="gpu">Giving one VM the graphics card</h2>
+  <p>My <a href="/lab/dell-poweredge-r730/">PowerEdge R730</a> runs Proxmox. I wanted to run Ollama inside a virtual machine and still use the GTX 1070 Ti in the server.</p>
+  <p>I used PCIe passthrough to assign the card to that VM. The trade-off is that while the guest has the card, I can't also give it to a second running VM. For a second test I'd need to free up the card or use another GPU.</p>
+  <h2 id="storage">Next up, shared storage</h2>
+  <p>I have access to an <a href="/lab/hpe-3par/">HPE 3PAR 7200c</a>. Before I put a VM on it, I want to check the controller configuration and work out how the server will reach it. My first test would use a disposable disk so I can see what happens if one storage path goes away.</p>
+ </article>
+</Base>

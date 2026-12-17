@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/public-sans/index.css';
 import '../styles/global.css';
 import { SITE, personLd, websiteLd } from '../data/site';
 
@@ -10,8 +11,11 @@ const { title, description, type = 'website', image, imageAlt, published, modifi
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const fullTitle = title.includes('Riley Bylsma') ? title : `${title} | Riley Bylsma`;
 const img = new URL(image ?? '/og-default.png', SITE.url).href;
-const graph = [personLd, websiteLd, ...jsonLd];
-const nav = [['Blog', '/blog/'], ['Lab', '/lab/'], ['About', '/about/']];
+const graph = [personLd, websiteLd, {
+  '@type': 'WebSite', '@id': SITE.mainUrl + '/#website', name: 'RileyNet',
+  url: SITE.mainUrl + '/', author: { '@id': personLd['@id'] }
+}, ...jsonLd];
+const nav = [['Blog', '/blog/'], ['Lab', '/lab/'], ['Projects', '/projects/'], ['About', '/about/']];
 const here = Astro.url.pathname;
 ---
 <!doctype html>
@@ -47,19 +51,17 @@ const here = Astro.url.pathname;
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={img} />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')} />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <div class="mast" role="navigation" aria-label="RileyNet sites"><div class="wrap"><a href="https://rileynet.stream/">RileyNet</a><a href="/" aria-current="true">Blog</a><a href="https://docs.rileynet.stream/">Docs</a><a href="https://tools.rileynet.stream/">Tools</a><span>Waikato, New Zealand &nbsp; / &nbsp; AS136137</span></div></div>
+<header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="/">Riley Bylsma</a>
       <nav aria-label="Main">
         {nav.map(([label, href]) => <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
-        <a href={SITE.mainUrl} rel="me">RileyNet</a>
+
         <a class="search-link" href="/search/" aria-label="Search the site">Search</a>
       </nav>
     </div>
@@ -67,13 +69,14 @@ const here = Astro.url.pathname;
   <main id="main" data-pagefind-body={search ? '' : undefined}><slot /></main>
   <footer class="site-footer">
     <div class="wrap">
-      <p>Riley Bylsma. <a href={SITE.mainUrl} rel="me">RileyNet</a> ({SITE.asn}) is a small, family-run networking project. Waikato, New Zealand.</p>
+      <p>Riley Bylsma. <a href={SITE.mainUrl} rel="me">RileyNet</a> ({SITE.asn}) is a personal networking project. Waikato, New Zealand.</p>
       <p>
+        <a href={SITE.github} rel="me">GitHub</a> ·
         <a href={SITE.linkedin} rel="me noopener">LinkedIn</a> ·
         <a href="/search/">Search</a> ·
         <a href="/tags/">Topics</a> ·
         <a href="/rss.xml">RSS</a> ·
-        <a href="/llms.txt">llms.txt</a> ·
+
         <a href="/sitemap-index.xml">Sitemap</a>
       </p>
     </div>

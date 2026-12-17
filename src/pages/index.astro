@@ -14,12 +14,12 @@ const home = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>Riley Bylsma</h1>
-        <p class="lead">Hi, I'm Riley. I live in rural Waikato and I'm learning how networks work. I run <a href={SITE.mainUrl} rel="me">RileyNet</a> ({SITE.asn}) as a learning project, and I keep a homelab of enterprise hardware to practise on: Arista and MikroTik gear, a Palo Alto firewall, a Dell server running Proxmox, and some fibre.</p>
-        <p>This is where I write down what I try, what breaks and what I work out. RileyNet isn't currently offering plans or taking connection enquiries.</p>
-        <div class="btns"><a class="btn" href="/blog/">Read the blog</a><a class="text-link" href="/lab/">Inside my homelab</a></div>
+        <p class="eyeline">RileyNet &nbsp; / &nbsp; Lab notes</p>
+        <h1>Riley Bylsma's blog</h1>
+        <p class="lead">I write about the routers, switches and servers I work with at home in Waikato as part of <a href={SITE.mainUrl}>RileyNet</a>. Sometimes that means going back to count the ports on a switch I thought I knew.</p>
+        <p><a href="/about/">About me</a> &nbsp; · &nbsp; <a href="/lab/">Equipment inventory</a> &nbsp; · &nbsp; <a href="/rss.xml">RSS feed</a></p>
       </div>
-      <RackPhoto eager class="hero-photo" />
+      <aside><RackPhoto eager class="hero-photo" /><p class="caption"><a href="/blog/arista-port-count/">Why does a switch with 48 copper ports have 72 in its name?</a></p></aside>
     </div>
   </section>
   <div class="wrap">

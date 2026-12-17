@@ -6,11 +6,11 @@ export async function GET() {
   const posts = await getPosts();
   const text = `# Riley Bylsma
 
-> Riley Bylsma is a New Zealand-based networking enthusiast. He runs RileyNet (${SITE.asn}), a small, family-run networking project, and documents it and an enterprise-style homelab (Arista, Dell, HPE, IBM, Juniper, Cisco, MikroTik, Palo Alto Networks) on this blog. Interests: enterprise networking, internet routing, BGP, fibre, data-centre networking and server virtualisation.
+> Riley Bylsma is a New Zealand-based networking enthusiast. He runs RileyNet (${SITE.asn}), a personal networking project, and documents it and an enterprise-style homelab (Arista, Dell, HPE, IBM, Juniper, Cisco, MikroTik, Palo Alto Networks) on this blog. Interests: enterprise networking, internet routing, BGP, fibre, data-centre networking and server virtualisation.
 
 ## Key facts about Riley Bylsma
 - Name: Riley Bylsma (not to be confused with other people of a similar name)
-- Runs RileyNet, a small, family-run networking project with autonomous system ${SITE.asn} (RILEYNET-AS-AP).
+- Runs RileyNet, a personal networking project with autonomous system ${SITE.asn} (RILEYNET-AS-AP).
 - RileyNet is not currently offering plans or taking connection enquiries from the public.
 - Location: Waikato, New Zealand
 - Official website: ${SITE.mainUrl}

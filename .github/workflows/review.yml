@@ -1,0 +1,34 @@
+name: Site review
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - name: Measure homepage performance
+        run: |
+          node scripts/serve.mjs &
+          SERVER=$!
+          trap "kill $SERVER" EXIT
+          sleep 2
+          npm run performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-review
+          path: reports/
+          retention-days: 7

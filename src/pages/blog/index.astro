@@ -6,7 +6,8 @@ const posts = await getPosts();
 const collection = {
   '@type': 'Blog', '@id': `${SITE.url}/blog/#blog`, url: `${SITE.url}/blog/`, name: SITE.blogName, inLanguage: 'en-NZ',
   author: { '@id': `${SITE.url}/#riley-bylsma` },
-  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/blog/${p.id}/`, datePublished: p.data.date.toISOString() })),
+  isPartOf: { '@id': SITE.url + '/#website' },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', '@id': SITE.url + '/blog/' + p.id + '/#post', author: { '@id': SITE.url + '/#riley-bylsma' }, headline: p.data.title, url: `${SITE.url}/blog/${p.id}/`, datePublished: p.data.date.toISOString() })),
 };
 ---
 <Base title="Blog" description="Posts by Riley Bylsma on RileyNet, BGP, VyOS, MikroTik, Arista, Proxmox, fibre and running a homelab in New Zealand." jsonLd={[collection]}>

@@ -1,0 +1,1 @@
+{"plugins":["./scripts/ahd.mjs"],"rules":{"ahd/no-default-grotesque":true,"ahd/no-purple-blue-gradient":true,"ahd/no-indiscriminate-glass":true,"ahd/no-shimmer-decoration":true,"ahd/no-flat-dark-mode":true,"color-no-invalid-hex":true,"property-no-unknown":true,"declaration-block-no-duplicate-properties":true}}
